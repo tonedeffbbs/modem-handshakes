@@ -252,8 +252,8 @@ give credit, link the licence and say if you changed anything.
 
 Suggested credit:
 
-> "ToneDeff dial-up modem handshakes" by diverdale,
-> https://github.com/diverdale/tonedeff, CC BY 4.0. Generated with libv90modem.
+> "ToneDeff dial-up modem handshakes" by ToneDeff BBS,
+> https://github.com/tonedeffbbs/modem-handshakes, CC BY 4.0. Generated with libv90modem.
 
 ## Provenance
 
