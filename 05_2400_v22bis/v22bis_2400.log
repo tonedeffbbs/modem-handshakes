@@ -1,0 +1,9 @@
+libv90modem 0.9.1, profile v22bis: ITU-T V.22bis, 2400 bit/s, answerer without V.8
+caller modulations 0x2 options 0x0; answerer modulations 0x2 options 0x8000; rate ceiling 0; legacy -1
+  6.811 s  answerer CONNECT 2400/2400 V.22bis (no V.8)
+  6.930 s  caller   CONNECT 2400/2400 V.22bis (no V.8)
+  6.930 s  data moving both ways
+  7.053 s  caller got "hello from the answerer"; answerer got "hello from the caller"
+  8.553 s  caller hangs up (no cleardown in V.22bis)
+data verified both ways; line time 8.55 s
+peak sample on the line 7848 (linear, V.90 Table 1 scale)

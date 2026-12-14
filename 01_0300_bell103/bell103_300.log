@@ -1,0 +1,9 @@
+libv90modem 0.9.1, profile bell103: Bell 103, 300 bit/s FSK, caller hears the 2225 Hz Bell answer tone
+caller modulations 0x40 options 0x0; answerer modulations 0xc2 options 0x8000; rate ceiling 0; legacy -1
+  5.534 s  caller   CONNECT 300/300 Bell 103 (no V.8)
+  5.740 s  answerer CONNECT 300/300 Bell 103 (no V.8)
+  5.740 s  data moving both ways
+  6.513 s  caller got "hello from the answerer"; answerer got "hello from the caller"
+  8.013 s  caller hangs up (no cleardown in Bell 103)
+data verified both ways; line time 8.01 s
+peak sample on the line 5181 (linear, V.90 Table 1 scale)

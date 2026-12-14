@@ -1,0 +1,11 @@
+libv90modem 0.9.1, profile v90: ITU-T V.90, PCM downstream, V.34 upstream
+caller modulations 0x18 options 0x0; answerer modulations 0x1f options 0x0; rate ceiling 0; legacy -1
+  9.695 s  caller   CONNECT 31200/52000 V.90 (V.8)
+  9.697 s  answerer CONNECT 52000/31200 V.90 (V.8)
+  9.697 s  data moving both ways
+  9.729 s  caller got "hello from the answerer"; answerer got "hello from the caller"
+ 11.229 s  caller begins cleardown
+ 11.633 s  answerer ended: far end cleared down
+ 11.903 s  caller   ended: we cleared down
+data verified both ways; line time 11.90 s
+peak sample on the line 13436 (linear, V.90 Table 1 scale)

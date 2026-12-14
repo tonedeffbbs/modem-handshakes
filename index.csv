@@ -1,0 +1,12 @@
+folder,file_base,speed_bps,standard,start,connect_s,length_s,generated_with,settings,data_check
+01_0300_bell103,bell103_300,300,Bell 103 FSK,no V.8; 2100 Hz answer tone then Bell carrier,5.74,8.01,libv90modem 0.9.1 (commit b1db83a),caller BELL103; answerer V22+BELL212A+BELL103 with OPT_NO_V8,text crossed both ways
+02_0300_v21,v21_300,300,ITU-T V.21 FSK,no V.8; plain 2100 Hz ANS,5.68,7.96,libv90modem 0.9.1 (commit b1db83a),caller V21; answerer V21 with OPT_NO_V8,text crossed both ways
+03_1200_bell212a,bell212a_1200,1200,Bell 212A,no V.8; 2225 Hz Bell answer tone,1.53,3.24,libv90modem 0.9.1 (commit b1db83a),caller BELL212A; answerer V22+BELL212A with OPT_NO_V8 and set_legacy(BELL212A),text crossed both ways
+04_1200_v22,v22_1200,1200,ITU-T V.22,no V.8; plain ANS,7.29,9.00,libv90modem 0.9.1 (commit b1db83a),both V22 with set_legacy(V22); answerer OPT_NO_V8,text crossed both ways
+05_2400_v22bis,v22bis_2400,2400,ITU-T V.22bis,no V.8; plain ANS,6.93,8.55,libv90modem 0.9.1 (commit b1db83a),both V22; answerer OPT_NO_V8,text crossed both ways
+06_9600_v32,v32_9600,9600,ITU-T V.32,no V.8; plain ANS,7.17,8.72,libv90modem 0.9.1 (commit b1db83a),both V32BIS with set_legacy(V32) and 9600 ceiling; answerer OPT_NO_V8,text crossed both ways
+07_14400_v32bis,v32bis_14400,14400,ITU-T V.32bis,no V.8; plain ANS,7.17,8.71,libv90modem 0.9.1 (commit b1db83a),both V32BIS; answerer OPT_NO_V8,text crossed both ways
+08_28800_v34,v34_28800,28800,ITU-T V.34,V.8 (ANSam),8.39,10.15,libv90modem 0.9.1 (commit b1db83a),caller V34; answerer V34+V22+V21; 28800 ceiling both ends,text crossed both ways
+09_31200_v34,v34_31200,31200,ITU-T V.34,V.8 (ANSam),8.39,10.15,libv90modem 0.9.1 (commit b1db83a),caller V34; answerer V34+V22+V21; no ceiling (library chose 31200),text crossed both ways
+10_56k_v90,v90_52000down_31200up,52000 down / 31200 up,ITU-T V.90,V.8 (ANSam),9.70,11.90,libv90modem 0.9.1 (commit b1db83a),caller V90+V34; answerer V21+V22+V32BIS+V34+V90,text crossed both ways
+11_56k_v92,v92_52000down_38666up,52000 down / 38666 up,ITU-T V.92,V.8 (ANSam),12.60,14.43,libv90modem 0.9.1 (commit b1db83a),caller V92+V90+V34; answerer defaults+V92,text crossed both ways

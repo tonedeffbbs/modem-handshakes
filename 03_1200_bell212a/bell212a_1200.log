@@ -1,0 +1,9 @@
+libv90modem 0.9.1, profile bell212a: Bell 212A, 1200 bit/s, 2225 Hz Bell answer tone
+caller modulations 0x80 options 0x0; answerer modulations 0x82 options 0x8000; rate ceiling 0; legacy 9
+  1.223 s  answerer CONNECT 1200/1200 Bell 212A (no V.8)
+  1.532 s  caller   CONNECT 1200/1200 Bell 212A (no V.8)
+  1.532 s  data moving both ways
+  1.738 s  caller got "hello from the answerer"; answerer got "hello from the caller"
+  3.239 s  caller hangs up (no cleardown in Bell 212A)
+data verified both ways; line time 3.24 s
+peak sample on the line 5940 (linear, V.90 Table 1 scale)

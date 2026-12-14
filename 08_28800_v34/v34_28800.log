@@ -1,0 +1,11 @@
+libv90modem 0.9.1, profile v34_28800: ITU-T V.34 capped at 28800 bit/s, V.8 start
+caller modulations 0x8 options 0x0; answerer modulations 0xb options 0x0; rate ceiling 28800; legacy -1
+  8.379 s  caller   CONNECT 28800/28800 V.34 (V.8)
+  8.392 s  answerer CONNECT 28800/28800 V.34 (V.8)
+  8.392 s  data moving both ways
+  8.427 s  caller got "hello from the answerer"; answerer got "hello from the caller"
+  9.927 s  caller begins cleardown
+ 10.146 s  caller   ended: we cleared down
+ 10.147 s  answerer ended: far end cleared down
+data verified both ways; line time 10.15 s
+peak sample on the line 11333 (linear, V.90 Table 1 scale)

@@ -1,0 +1,9 @@
+libv90modem 0.9.1, profile v21: ITU-T V.21, 300 bit/s FSK, answerer without V.8 (plain ANS)
+caller modulations 0x1 options 0x0; answerer modulations 0x1 options 0x8000; rate ceiling 0; legacy -1
+  5.680 s  caller   CONNECT 300/300 V.21 (no V.8)
+  5.684 s  answerer CONNECT 300/300 V.21 (no V.8)
+  5.684 s  data moving both ways
+  6.457 s  caller got "hello from the answerer"; answerer got "hello from the caller"
+  7.957 s  caller hangs up (no cleardown in V.21)
+data verified both ways; line time 7.96 s
+peak sample on the line 4242 (linear, V.90 Table 1 scale)
