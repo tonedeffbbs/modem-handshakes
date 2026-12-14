@@ -1,8 +1,7 @@
 # ToneDeff: dial-up modem handshakes
 
 The sound of getting online, from 300 bit/s to 56k: eleven complete modem
-calls, each as audio with a log of what happened, plus the C program that
-made them.
+calls, each as audio with a log of what happened.
 
 Every call was **generated in software by
 [libv90modem](https://github.com/v9x-labs/libv90modem)**, not recorded from a
@@ -14,8 +13,8 @@ hand.
 
 **Just want to listen?** Open any `mp3` link below.
 
-**Free to share and reuse.** The recordings and documentation are CC BY 4.0; the
-generator code is GPL-2.0-only. See [Licence](#licence).
+**Free to share and reuse.** Everything here is CC BY 4.0. See
+[Licence](#licence).
 
 ## Contents
 
@@ -24,7 +23,6 @@ generator code is GPL-2.0-only. See [Licence](#licence).
 - [Files in each recording folder](#files-in-each-recording-folder)
 - [Folder by folder](#folder-by-folder)
 - [Top-level files](#top-level-files)
-- [The generator](#the-generator)
 - [What is not here, and why](#what-is-not-here-and-why)
 - [Licence](#licence)
 - [Provenance](#provenance)
@@ -54,18 +52,14 @@ generator code is GPL-2.0-only. See [Licence](#licence).
 .
 ├── README.md            this guide
 ├── index.csv            machine-readable index of every recording
-├── LICENSE              GPL-2.0 text, for the generator code
-├── LICENSE-CC-BY-4.0.txt   CC BY 4.0 text, for recordings and docs
-├── .gitignore           keeps build output and macOS clutter out of git
+├── LICENSE              CC BY 4.0 text
+├── .gitignore           keeps macOS clutter out of git
 ├── 01_0300_bell103/     one folder per call, each holding four files:
 │   ├── bell103_300.mp3          quick-listen copy
 │   ├── bell103_300.wav          mono mix
 │   ├── bell103_300.stereo.wav   caller left, answerer right
 │   └── bell103_300.log          what happened in the call
-├── 02_0300_v21/ ... 11_56k_v92/    same four-file pattern
-└── generator/
-    ├── gen_handshake.c  the program that makes the calls
-    └── build.sh         fetches the library, builds, renders every profile
+└── 02_0300_v21/ ... 11_56k_v92/    same four-file pattern
 ```
 
 ## Files in each recording folder
@@ -231,54 +225,9 @@ The same call with no ceiling; the library chose 31200. Its log names the profil
 | `settings` | modulations and options given to each end |
 | `data_check` | result of the two-way text check |
 
-**`LICENSE`** is the GPL-2.0 text, covering `generator/`.
+**`LICENSE`** is the CC BY 4.0 text, covering everything in this repository.
 
-**`LICENSE-CC-BY-4.0.txt`** is the CC BY 4.0 text, covering everything else.
-
-**`.gitignore`** excludes `.DS_Store` and what `build.sh` leaves in `generator/`.
-
-## The generator
-
-**`generator/gen_handshake.c`** is a single-file C99 program using only
-libv90modem's public API, based on the library's `examples/call_loop.c`. It:
-
-1. looks up a named profile in its `profiles[]` table;
-2. creates a calling and an answering modem and feeds each one's output to the
-   other, one sample at a time at 8000 Hz;
-3. sends a line of text each way once data is moving, and checks both arrive;
-4. waits 1.5 s, then clears down or hangs up;
-5. writes `OUTBASE.wav` and `OUTBASE.stereo.wav`, and prints the log.
-
-It exits 0 only if the text crossed both ways. To add a call, add a row to
-`profiles[]`.
-
-**`generator/build.sh`** clones libv90modem, checks out the pinned commit,
-builds it, compiles `gen_handshake`, and renders every profile. It needs `git`,
-`make`, a C compiler and a network connection:
-
-```sh
-cd generator
-sh build.sh
-```
-
-Or, once it is built, run one profile:
-
-```sh
-./gen_handshake v22bis my_call > my_call.log
-```
-
-Things to know:
-
-- Output lands in `generator/` under **profile names**, not the published names:
-  `v22bis.wav`, not `v22bis_2400.wav`. Profile `v34_33600` is the source of
-  `v34_31200`. The published files were renamed and sorted into folders.
-- It does **not** make the MP3s; they were encoded separately from the mono mix.
-- Delete `generator/libv90modem/` before running the script again, or the clone
-  step stops it.
-- The published files were built on Linux (gcc, `-O2`).
-
-Profiles: `bell103`, `v21`, `bell212a`, `v22`, `v22bis`, `v32`, `v32bis`,
-`v34_28800`, `v34_33600`, `v90`, `v92`.
+**`.gitignore`** excludes `.DS_Store`.
 
 ## What is not here, and why
 
@@ -297,16 +246,9 @@ Profiles: `bell103`, `v21`, `bell212a`, `v22`, `v22bis`, `v32`, `v32bis`,
 
 ## Licence
 
-Everything here may be freely copied, changed and redistributed, including
-commercially, under these terms:
-
-| what | licence | in short |
-|---|---|---|
-| Recordings, logs, `index.csv`, `README.md` | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) | Use and share them for any purpose; give credit, link the licence and say if you changed anything. |
-| `generator/` | [GPL-2.0-only](LICENSE) | Use and share it; if you distribute it or a modified version, do so under GPL-2.0 with source. |
-
-The generator is GPL-2.0-only because it links, and is based on an example from,
-libv90modem, which is GPL-2.0-only.
+Everything in this repository is licensed under [CC BY 4.0](LICENSE). You may
+freely copy, change and redistribute it, including commercially, as long as you
+give credit, link the licence and say if you changed anything.
 
 Suggested credit:
 
@@ -316,8 +258,8 @@ Suggested credit:
 ## Provenance
 
 - **Library:** libv90modem 0.9.1, commit
-  `b1db83aaf6cf2ec4bc6a47c816aa6b5c7908a39c`, GPL-2.0-only, unmodified. It is
-  downloaded by `build.sh`, not included here.
+  `b1db83aaf6cf2ec4bc6a47c816aa6b5c7908a39c`, unmodified, built on
+  Linux (gcc, `-O2`). Neither it nor the program that drove it is included here.
 - **Content credentials:** the WAV and MP3 files carry an embedded C2PA block
   saying that Claude provided the file and may have created or modified it. The
   audio samples are unaffected.

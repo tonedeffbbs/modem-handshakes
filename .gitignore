@@ -1,7 +1,1 @@
 .DS_Store
-
-# Produced by generator/build.sh
-generator/libv90modem/
-generator/gen_handshake
-generator/*.wav
-generator/*.log
