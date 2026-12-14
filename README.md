@@ -14,6 +14,9 @@ hand.
 
 **Just want to listen?** Open any `mp3` link below.
 
+**Free to share and reuse.** The recordings and documentation are CC BY 4.0; the
+generator code is GPL-2.0-only. See [Licence](#licence).
+
 ## Contents
 
 - [The recordings](#the-recordings)
@@ -23,7 +26,8 @@ hand.
 - [Top-level files](#top-level-files)
 - [The generator](#the-generator)
 - [What is not here, and why](#what-is-not-here-and-why)
-- [Provenance and licensing](#provenance-and-licensing)
+- [Licence](#licence)
+- [Provenance](#provenance)
 
 ## The recordings
 
@@ -50,6 +54,8 @@ hand.
 .
 ├── README.md            this guide
 ├── index.csv            machine-readable index of every recording
+├── LICENSE              GPL-2.0 text, for the generator code
+├── LICENSE-CC-BY-4.0.txt   CC BY 4.0 text, for recordings and docs
 ├── .gitignore           keeps build output and macOS clutter out of git
 ├── 01_0300_bell103/     one folder per call, each holding four files:
 │   ├── bell103_300.mp3          quick-listen copy
@@ -225,6 +231,10 @@ The same call with no ceiling; the library chose 31200. Its log names the profil
 | `settings` | modulations and options given to each end |
 | `data_check` | result of the two-way text check |
 
+**`LICENSE`** is the GPL-2.0 text, covering `generator/`.
+
+**`LICENSE-CC-BY-4.0.txt`** is the CC BY 4.0 text, covering everything else.
+
 **`.gitignore`** excludes `.DS_Store` and what `build.sh` leaves in `generator/`.
 
 ## The generator
@@ -285,15 +295,29 @@ Profiles: `bell103`, `v21`, `bell212a`, `v22`, `v22bis`, `v32`, `v32bis`,
 - **Line character.** The simulated line has no echo, noise or loss, so these
   sound cleaner than a real telephone call.
 
-## Provenance and licensing
+## Licence
+
+Everything here may be freely copied, changed and redistributed, including
+commercially, under these terms:
+
+| what | licence | in short |
+|---|---|---|
+| Recordings, logs, `index.csv`, `README.md` | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) | Use and share them for any purpose; give credit, link the licence and say if you changed anything. |
+| `generator/` | [GPL-2.0-only](LICENSE) | Use and share it; if you distribute it or a modified version, do so under GPL-2.0 with source. |
+
+The generator is GPL-2.0-only because it links, and is based on an example from,
+libv90modem, which is GPL-2.0-only.
+
+Suggested credit:
+
+> "ToneDeff dial-up modem handshakes" by diverdale,
+> https://github.com/diverdale/tonedeff, CC BY 4.0. Generated with libv90modem.
+
+## Provenance
 
 - **Library:** libv90modem 0.9.1, commit
-  `b1db83aaf6cf2ec4bc6a47c816aa6b5c7908a39c`, GPL-2.0, unmodified. It is
+  `b1db83aaf6cf2ec4bc6a47c816aa6b5c7908a39c`, GPL-2.0-only, unmodified. It is
   downloaded by `build.sh`, not included here.
-- **Generator:** GPL-2.0, since it links the library.
-- **Audio:** the library's GPL-2.0 covers its code; it does not by itself set
-  terms for audio the program produces. No separate licence for the audio has
-  been stated.
 - **Content credentials:** the WAV and MP3 files carry an embedded C2PA block
   saying that Claude provided the file and may have created or modified it. The
   audio samples are unaffected.
